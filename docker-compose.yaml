@@ -1,0 +1,26 @@
+services:
+  db:
+    container_name: earthquake_db
+    image: postgres:18 # Don't forget to tell it what image to use!
+    environment:
+      POSTGRES_USER: root_user
+      POSTGRES_PASSWORD: root_password
+      POSTGRES_DB: earthquake
+    ports:
+      - "5433:5432"
+    volumes:
+      - earthquake_data:/var/lib/postgresql
+
+  ingester:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: earthquake
+      DB_USER: root_user
+      DB_PASSWORD: root_password
+
+volumes:
+  earthquake_data:

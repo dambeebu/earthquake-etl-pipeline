@@ -1,0 +1,13 @@
+[project]
+name = "module-1-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pandas>=3.0.3",
+    "pgcli>=4.5.0",
+    "psycopg2-binary>=2.9.12",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.0.51",
+]
